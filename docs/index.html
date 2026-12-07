@@ -1,9 +1,12 @@
 <!DOCTYPE html>
+<!-- Eigene HTML-Hülle des Web-Exports (aus Godots godot.html 4.7.2 abgeleitet). Ladeschirm mit Titel, Fortschritt
+     in MB und einer zweiten Phase „Setting up“, bis das Spiel window.ddGameReady() ruft (PlatformInfo.web_ready
+     nach dem ersten Bildschirmwechsel); sonst bliebe die Fläche nach dem Download lange schwarz. -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Diorama Detective</title>
+		<title>The Miniature Murders – A Diorama Detective Case</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -12,8 +15,8 @@ html, body, #canvas {
 }
 
 body {
-	color: white;
-	background-color: black;
+	color: #ece4d4;
+	background-color: #15131a;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -26,68 +29,82 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
 #status {
-	background-color: #000000;
+	position: absolute;
+	inset: 0;
+	background-color: #15131a;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	visibility: hidden;
+	gap: 1.2rem;
+	font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+	text-align: center;
+	transition: opacity 0.4s;
+	z-index: 1;
 }
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+#status.done {
+	opacity: 0;
+	pointer-events: none;
 }
 
-#status-splash.show-image--false {
-	display: none;
+#status-title {
+	font-size: clamp(1.6rem, 5vw, 3rem);
+	letter-spacing: 0.02em;
+	margin: 0;
 }
 
-#status-splash.fullsize--true {
+#status-subtitle {
+	color: #b3a891;
+	font-style: italic;
+	font-size: clamp(1rem, 2.4vw, 1.4rem);
+	margin: -0.6rem 0 1rem;
+}
+
+#status-bar {
+	width: min(60vw, 26rem);
+	height: 0.5rem;
+	border: 1px solid #3a3442;
+	border-radius: 0.25rem;
+	background: #1f1c25;
+	overflow: hidden;
+}
+
+#status-fill {
 	height: 100%;
-	width: 100%;
-	object-fit: contain;
+	width: 0%;
+	background: #e0a64a;
+	transition: width 0.2s;
 }
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
+#status-bar.busy #status-fill {
+	width: 30%;
+	animation: busy 1.4s ease-in-out infinite;
 }
 
-#status-progress, #status-notice {
-	display: none;
+@keyframes busy {
+	from { transform: translateX(-100%); }
+	to { transform: translateX(340%); }
 }
 
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+#status-text {
+	color: #b3a891;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 0.95rem;
+	min-height: 1.4em;
 }
 
 #status-notice {
+	display: none;
 	background-color: #5b3943;
 	border-radius: 0.5rem;
 	border: 1px solid #9b3943;
 	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	line-height: 1.3;
 	margin: 0 2rem;
-	overflow: hidden;
 	padding: 1rem;
-	text-align: center;
-	z-index: 1;
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -104,62 +121,68 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
+			<p id="status-title">The Miniature Murders</p>
+			<p id="status-subtitle">A Diorama Detective Case</p>
+			<div id="status-bar"><div id="status-fill"></div></div>
+			<div id="status-text">Loading…</div>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11955588,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12069692,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
+	const statusBar = document.getElementById('status-bar');
+	const statusFill = document.getElementById('status-fill');
+	const statusText = document.getElementById('status-text');
 	const statusNotice = document.getElementById('status-notice');
+	// Spätestens dann weg, falls das Spiel sich nicht meldet (ältere Fassung, Fehler im Start).
+	const READY_FALLBACK_MS = 120000;
 
-	let initializing = true;
-	let statusMode = '';
+	let finished = false;
 
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
+	function hideStatus() {
+		if (finished) {
 			return;
 		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+		finished = true;
+		statusOverlay.classList.add('done');
+		setTimeout(() => statusOverlay.remove(), 500);
 	}
 
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
+	// Ruft das Spiel nach dem ersten Bildschirmwechsel (PlatformInfo.web_ready).
+	window.ddGameReady = hideStatus;
+
+	function setBusy(text) {
+		if (finished) {
+			return;
 		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
+		statusBar.classList.add('busy');
+		statusFill.style.width = '';
+		statusText.textContent = text;
 	}
 
 	function displayFailureNotice(err) {
 		console.error(err);
+		let text = 'An unknown error occurred.';
 		if (err instanceof Error) {
-			setStatusNotice(err.message);
+			text = err.message;
 		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
+			text = err;
 		}
-		setStatusMode('notice');
-		initializing = false;
+		statusNotice.replaceChildren();
+		text.split('\n').forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+		statusBar.style.display = 'none';
+		statusText.style.display = 'none';
+		statusNotice.style.display = 'block';
+		finished = true;
 	}
 
 	const missing = Engine.getMissingFeatures({
@@ -174,7 +197,6 @@ const engine = new Engine(GODOT_CONFIG);
 			} catch (err) {
 				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
 			}
-			// There's a chance that installing the service worker would fix the issue
 			Promise.race([
 				serviceWorkerRegistrationPromise.then((registration) => {
 					if (registration != null) {
@@ -182,35 +204,36 @@ const engine = new Engine(GODOT_CONFIG);
 					}
 					return registration;
 				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
 				new Promise((resolve) => {
 					setTimeout(() => resolve(), 2000);
 				}),
 			]).then(() => {
-				// Reload if there was no error.
 				window.location.reload();
 			}).catch((err) => {
 				console.error('Error while registering service worker:', err);
 			});
 		} else {
-			// Display the message as usual
 			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
 			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
 	} else {
-		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
+				if (finished) {
+					return;
+				}
+				if (current > 0 && total > 0 && current < total) {
+					statusBar.classList.remove('busy');
+					statusFill.style.width = (100 * current / total).toFixed(1) + '%';
+					statusText.textContent = 'Loading… ' + (current / 1048576).toFixed(0) + ' of '
+						+ (total / 1048576).toFixed(0) + ' MB';
+				} else if (current > 0 && current >= total) {
+					setBusy('Setting up the diorama…');
 				}
 			},
 		}).then(() => {
-			setStatusMode('hidden');
+			setBusy('Setting up the diorama…');
+			setTimeout(hideStatus, READY_FALLBACK_MS);
 		}, displayFailureNotice);
 	}
 }());

@@ -1,8 +1,10 @@
-<p align="center"><img src="icon.png" width="128" alt="Diorama Detective icon"></p>
+<p align="center"><img src="icon.png" width="128" alt="The Miniature Murders – A Diorama Detective Case icon"></p>
 
-# Diorama Detective Demo
+# The Miniature Murders
 
-Early technical demo of **Diorama Detective**, a detective game set in small pixel-art dioramas. Turn the diorama, look into every corner and piece together what happened.
+## A Diorama Detective Case — Demo
+
+Early technical demo of **The Miniature Murders – A Diorama Detective Case**, a detective game set in small pixel-art dioramas. Turn the diorama, look into every corner and piece together what happened.
 
 This repository only hosts the demo builds. The game itself is in development.
 
