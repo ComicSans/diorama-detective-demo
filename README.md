@@ -10,7 +10,7 @@ This repository only hosts the demo builds. The game itself is in development.
 
 **Play in your browser: https://comicsans.github.io/diorama-detective-demo/** (desktop browser, no download).
 
-## What is in this demo (version 0.6)
+## What is in this demo (version 0.8)
 
 - You start on the street in front of Mr Marrow's shop. A note from Mrs Pell lies on the doorstep; the door stays shut in the demo ("The shop opens in the full game"). In the shop window stands one diorama box: click it to step in.
 - The demo level, *The Last Telegram*: a small railway station and its telegraph office, 1893, at night in light rain. A station master lies dead in his office. One dead man, three living ones and a train that has not yet arrived.
@@ -21,6 +21,7 @@ This repository only hosts the demo builds. The game itself is in development.
 - The **case book** (button **Case book** or key **C**) is a book: contents on the left, the riddle page on the right, turn pages with the arrows (**Q** / **E** or the shoulder buttons). Assign the names to the people, then fill in the gaps of the story. Put a word into a gap by dragging it there, or click a gap and then click the word. Click a filled gap to clear it; drag a word from one gap to another to move it. Gaps show which kind of word they want (symbol and colour). A word can be used in several gaps.
 - Each group of gaps tells you how you are doing once all its gaps are filled: "Something is wrong", "Two or fewer incorrect" or "Correct". It never says which gap is wrong. The story pages belong to one group, so you hear back only when all of them are full.
 - When every group is correct, the case is solved. **Step back** (Esc) returns you to the shop window; **Leave** ends the game.
+- Music in the shop, in the case and over the case book.
 - Your progress is saved automatically.
 - Only this one case is included. The rest of the game is not part of the demo.
 
@@ -34,8 +35,8 @@ Get the latest build from the [Releases](../../releases) page:
 
 | Platform | File |
 |---|---|
-| Windows (64-bit) | `DioramaDetective-0.6.0-demo-windows.zip` |
-| macOS (Apple Silicon and Intel) | `DioramaDetective-0.6.0-demo-macos.zip` |
+| Windows (64-bit) | `DioramaDetective-0.8.0-demo-windows.zip` |
+| macOS (Apple Silicon and Intel) | `DioramaDetective-0.8.0-demo-macos.zip` |
 
 ### System requirements
 
