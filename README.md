@@ -6,52 +6,33 @@
 
 Early technical demo of **The Miniature Murders – A Diorama Detective Case**, a detective game set in small pixel-art dioramas. Turn the diorama, look into every corner and piece together what happened.
 
-This repository only hosts the demo builds. The game itself is in development.
+This repository only hosts the browser demo. The game itself is in development.
 
 **Play in your browser: https://comicsans.github.io/diorama-detective-demo/** (desktop browser, no download).
 
 ## What is in this demo (version 0.8)
 
 - You start on the street in front of Mr Marrow's shop. A note from Mrs Pell lies on the doorstep; the door stays shut in the demo ("The shop opens in the full game"). In the shop window stands one diorama box: click it to step in.
-- The demo level, *The Last Telegram*: a small railway station and its telegraph office, 1893, at night in light rain. A station master lies dead in his office. One dead man, three living ones and a train that has not yet arrived.
+- The demo level, *The Last Telegram*: a small railway station and its telegraph office, 1893, at night in light rain. A station master lies dead in his office. One dead man, three living people and a train that has not yet arrived.
 - The people are small crocheted dolls, and the station is built by hand from card, wood and brick.
 - One explorable diorama with free camera controls: turn it without limits, zoom smoothly, move the view. Zoom and movement are limited so the diorama always stays in view.
 - Click any object to examine it. Hover shows its title; hold **Space** (or use **Show all**) to see every clickable object. A few small details carry no clue at all. Press **L** for the hand lens and look closely at the middle of the view.
-- Highlighted words in the texts are clues: click each one to collect it (37 words in this case). The word bank at the bottom collects them (**Tab** or a click on the strip opens it). Two clues are hidden and only visible from the right angle.
+- Highlighted words in the texts are clues: click each one to collect it (38 words in this case). The word bank at the bottom collects them (**Tab** or a click on the strip opens it). Two clues are hidden and only visible from the right angle.
 - The **case book** (button **Case book** or key **C**) is a book: contents on the left, the riddle page on the right, turn pages with the arrows (**Q** / **E** or the shoulder buttons). Assign the names to the people, then fill in the gaps of the story. Put a word into a gap by dragging it there, or click a gap and then click the word. Click a filled gap to clear it; drag a word from one gap to another to move it. Gaps show which kind of word they want (symbol and colour). A word can be used in several gaps.
 - Each group of gaps tells you how you are doing once all its gaps are filled: "Something is wrong", "Two or fewer incorrect" or "Correct". It never says which gap is wrong. The story pages belong to one group, so you hear back only when all of them are full.
-- When every group is correct, the case is solved. **Step back** (Esc) returns you to the shop window; **Leave** ends the game.
+- Stuck on a page? **Hint** in the case book tells you where to look, never what the answer is. Each page has two hints.
+- When every group is correct, the case is solved. **Step back** (Esc) returns you to the shop window.
 - Music in the shop, in the case and over the case book.
 - Your progress is saved automatically.
 - Only this one case is included. The rest of the game is not part of the demo.
 
 ## Saves
 
-Progress is stored per case in your user data folder (macOS: `~/Library/Application Support/DioramaDetective/saves/`, Windows: `%APPDATA%\DioramaDetective\saves\`). To start over, delete `case_01.json` there, or start the game once with the argument `--reset-save`.
+Your progress is stored in your browser, on this device only. To start over, clear the site data for `comicsans.github.io` in your browser settings.
 
-## Download
+## What you need
 
-Get the latest build from the [Releases](../../releases) page:
-
-| Platform | File |
-|---|---|
-| Windows (64-bit) | `DioramaDetective-0.8.0-demo-windows.zip` |
-| macOS (Apple Silicon and Intel) | `DioramaDetective-0.8.0-demo-macos.zip` |
-
-### System requirements
-
-- macOS: Mac with Metal support (Apple Silicon and Intel).
-- Windows: 64-bit, graphics card with Vulkan support.
-
-iPad and Linux versions are coming soon.
-
-### macOS
-
-The app is signed and notarized by Apple. Unzip it, move **DioramaDetective.app** to your Applications folder if you like, and open it with a double click. On first start macOS asks once whether you want to open an app downloaded from the internet; confirm with **Open**.
-
-### Windows
-
-The build is not signed. If SmartScreen warns you, click **More info > Run anyway**.
+A desktop browser with WebGL 2 (current versions of Chrome, Edge, Firefox or Safari) and a mouse or trackpad. The demo loads about 60 MB on the first visit.
 
 ## Controls
 
@@ -75,6 +56,6 @@ Found a bug or have an idea? Open an [issue](../../issues).
 
 ## License
 
-The demo builds are free to download and play. All rights reserved; redistribution is not permitted.
+The demo is free to play. All rights reserved; redistribution is not permitted.
 
 Built with [Godot Engine](https://godotengine.org) (MIT license). The licenses of Godot and its third-party components are listed in the Godot Engine license page: https://godotengine.org/license
