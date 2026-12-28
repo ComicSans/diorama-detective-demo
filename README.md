@@ -21,8 +21,8 @@ This repository only hosts the browser demo. The game itself is in development.
 - The **case book** (button **Case book** or key **C**) is a book: contents on the left, the riddle page on the right, turn pages with the arrows (**Q** / **E** or the shoulder buttons). Assign the names to the people, then fill in the gaps of the story. Put a word into a gap by dragging it there, or click a gap and then click the word. Click a filled gap to clear it; drag a word from one gap to another to move it. Gaps show which kind of word they want (symbol and colour). A word can be used in several gaps.
 - Each group of gaps tells you how you are doing once all its gaps are filled: "Something is wrong", "Two or fewer incorrect" or "Correct". It never says which gap is wrong. The story pages belong to one group, so you hear back only when all of them are full.
 - Stuck on a page? **Hint** in the case book tells you where to look, never what the answer is. Each page has two hints.
-- When every group is correct, the case is solved. **Step back** (Esc) returns you to the shop window.
-- Music in the shop, in the case and over the case book.
+- When every group is correct, the case is solved and the demo tells you what happened. **Step back** (Esc) returns you to the shop window.
+- Music in the case and over the case book.
 - Your progress is saved automatically.
 - Only this one case is included. The rest of the game is not part of the demo.
 
